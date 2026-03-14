@@ -1,0 +1,236 @@
+{
+  "run_id": "run_f0b0b2b8",
+  "repo_id": "repo_8866e9b6",
+  "status": "completed",
+  "current_iteration": 2,
+  "created_at": "2026-03-14T07:56:07.381810Z",
+  "global_context": {
+    "repo_metadata": {
+      "repo_id": "repo_8866e9b6",
+      "name": "fastapi_demo_repo",
+      "framework_detected": "FastAPI",
+      "source_path": "backend/data/repos/repo_8866e9b6/source",
+      "created_at": "2026-03-14T07:56:03.022242Z",
+      "python_files_detected": true,
+      "fastapi_indicators_found": [
+        "from fastapi import FastAPI",
+        "@router.get",
+        "@router.post",
+        "APIRouter("
+      ]
+    },
+    "repo_structure": {
+      "repo_id": "repo_8866e9b6",
+      "python_files": [
+        "fastapi_demo_repo/database/database.py",
+        "fastapi_demo_repo/main.py",
+        "fastapi_demo_repo/routers/users.py",
+        "fastapi_demo_repo/schemas/user_schema.py",
+        "fastapi_demo_repo/services/user_service.py"
+      ],
+      "total_python_files": 5,
+      "by_directory": {
+        "fastapi_demo_repo": [
+          "fastapi_demo_repo/database/database.py",
+          "fastapi_demo_repo/main.py",
+          "fastapi_demo_repo/routers/users.py",
+          "fastapi_demo_repo/schemas/user_schema.py",
+          "fastapi_demo_repo/services/user_service.py"
+        ]
+      },
+      "fastapi_entrypoints": [
+        {
+          "file": "fastapi_demo_repo/main.py",
+          "has_fastapi_init": true,
+          "has_include_router": true
+        }
+      ]
+    },
+    "dependency_summary": {
+      "dependency_files": [],
+      "dependencies": []
+    },
+    "route_inventory": {
+      "routes": [
+        {
+          "path": "/{user_id}",
+          "method": "GET",
+          "handler": "read_user",
+          "file": "fastapi_demo_repo/routers/users.py",
+          "router_type": "router"
+        }
+      ]
+    },
+    "schema_inventory": {
+      "schemas": [
+        {
+          "name": "UserCreate",
+          "file": "fastapi_demo_repo/schemas/user_schema.py",
+          "base_class": "BaseModel"
+        },
+        {
+          "name": "UserRead",
+          "file": "fastapi_demo_repo/schemas/user_schema.py",
+          "base_class": "BaseModel"
+        }
+      ]
+    },
+    "service_inventory": {
+      "services": [
+        {
+          "file": "fastapi_demo_repo/services/user_service.py",
+          "functions": [
+            "get_users",
+            "get_user",
+            "create_user"
+          ]
+        }
+      ]
+    },
+    "model_inventory": {
+      "models": []
+    },
+    "auth_summary": {
+      "files": [],
+      "indicators_found": [],
+      "routes_or_files_of_interest": []
+    },
+    "database_summary": {
+      "files": [
+        "fastapi_demo_repo/database/database.py"
+      ],
+      "indicators_found": [
+        "get_db"
+      ]
+    },
+    "repo_graph": {
+      "repo_id": "repo_8866e9b6",
+      "nodes": [
+        {
+          "id": "database:fastapi_demo_repo_database_database_py",
+          "type": "database",
+          "name": "database",
+          "file": "fastapi_demo_repo/database/database.py",
+          "metadata": {
+            "indicators": [
+              "get_db"
+            ]
+          }
+        },
+        {
+          "id": "route:GET:_user_id_:read_user",
+          "type": "route",
+          "name": "read_user",
+          "file": "fastapi_demo_repo/routers/users.py",
+          "metadata": {
+            "path": "/{user_id}",
+            "method": "GET",
+            "router_type": "router"
+          }
+        },
+        {
+          "id": "schema:UserCreate",
+          "type": "schema",
+          "name": "UserCreate",
+          "file": "fastapi_demo_repo/schemas/user_schema.py",
+          "metadata": {
+            "base_class": "BaseModel"
+          }
+        },
+        {
+          "id": "schema:UserRead",
+          "type": "schema",
+          "name": "UserRead",
+          "file": "fastapi_demo_repo/schemas/user_schema.py",
+          "metadata": {
+            "base_class": "BaseModel"
+          }
+        },
+        {
+          "id": "service:fastapi_demo_repo_services_user_service_py:create_user",
+          "type": "service",
+          "name": "create_user",
+          "file": "fastapi_demo_repo/services/user_service.py",
+          "metadata": {
+            "function": "create_user"
+          }
+        },
+        {
+          "id": "service:fastapi_demo_repo_services_user_service_py:get_user",
+          "type": "service",
+          "name": "get_user",
+          "file": "fastapi_demo_repo/services/user_service.py",
+          "metadata": {
+            "function": "get_user"
+          }
+        },
+        {
+          "id": "service:fastapi_demo_repo_services_user_service_py:get_users",
+          "type": "service",
+          "name": "get_users",
+          "file": "fastapi_demo_repo/services/user_service.py",
+          "metadata": {
+            "function": "get_users"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "route:GET:_user_id_:read_user",
+          "to": "schema:UserCreate",
+          "relation": "uses_schema",
+          "confidence": "heuristic"
+        },
+        {
+          "from": "route:GET:_user_id_:read_user",
+          "to": "schema:UserRead",
+          "relation": "uses_schema",
+          "confidence": "heuristic"
+        },
+        {
+          "from": "route:GET:_user_id_:read_user",
+          "to": "service:fastapi_demo_repo_services_user_service_py:create_user",
+          "relation": "calls_service",
+          "confidence": "heuristic"
+        },
+        {
+          "from": "route:GET:_user_id_:read_user",
+          "to": "service:fastapi_demo_repo_services_user_service_py:get_user",
+          "relation": "calls_service",
+          "confidence": "heuristic"
+        },
+        {
+          "from": "route:GET:_user_id_:read_user",
+          "to": "service:fastapi_demo_repo_services_user_service_py:get_users",
+          "relation": "calls_service",
+          "confidence": "heuristic"
+        }
+      ],
+      "summary": {
+        "node_count": 7,
+        "edge_count": 5,
+        "node_types": {
+          "database": 1,
+          "route": 1,
+          "schema": 2,
+          "service": 3
+        }
+      }
+    },
+    "repo_analysis_summary": "The repository is a Python FastAPI backend with a single route, two schemas, and one service. It includes database interaction but does not have authentication. The project uses pytest for testing."
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "path": "backend/data/runs/run_f0b0b2b8/iterations/iteration_1/iteration_memory.json"
+    },
+    {
+      "iteration": 2,
+      "path": "backend/data/runs/run_f0b0b2b8/iterations/iteration_2/iteration_memory.json"
+    }
+  ],
+  "final_outputs": {
+    "repair_plan": null,
+    "cursor_prompt": "Fix the 'read_user' endpoint in the FastAPI backend to return a 404 status code when the user is not found instead of a 200 status code."
+  }
+}

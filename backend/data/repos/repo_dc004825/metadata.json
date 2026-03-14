@@ -1,0 +1,11 @@
+{
+  "repo_id": "repo_dc004825",
+  "name": "audit_repo",
+  "framework_detected": "FastAPI",
+  "source_path": "backend/data/repos/repo_dc004825/source",
+  "created_at": "2026-03-13T02:40:45.600296Z",
+  "python_files_detected": true,
+  "fastapi_indicators_found": [
+    "from fastapi import FastAPI"
+  ]
+}

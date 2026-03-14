@@ -1,0 +1,14 @@
+{
+  "schemas": [
+    {
+      "name": "UserCreate",
+      "file": "fastapi_demo_repo/schemas/user_schema.py",
+      "base_class": "BaseModel"
+    },
+    {
+      "name": "UserRead",
+      "file": "fastapi_demo_repo/schemas/user_schema.py",
+      "base_class": "BaseModel"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "repo_id": "repo_6e5d74c4",
+  "nodes": [
+    {
+      "id": "route:GET:root:root",
+      "type": "route",
+      "name": "root",
+      "file": "main.py",
+      "metadata": {
+        "path": "/",
+        "method": "GET",
+        "router_type": "app"
+      }
+    }
+  ],
+  "edges": [],
+  "summary": {
+    "node_count": 1,
+    "edge_count": 0,
+    "node_types": {
+      "route": 1
+    }
+  }
+}

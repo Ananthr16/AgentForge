@@ -1,0 +1,114 @@
+{
+  "repo_id": "repo_8866e9b6",
+  "nodes": [
+    {
+      "id": "database:fastapi_demo_repo_database_database_py",
+      "type": "database",
+      "name": "database",
+      "file": "fastapi_demo_repo/database/database.py",
+      "metadata": {
+        "indicators": [
+          "get_db"
+        ]
+      }
+    },
+    {
+      "id": "route:GET:_user_id_:read_user",
+      "type": "route",
+      "name": "read_user",
+      "file": "fastapi_demo_repo/routers/users.py",
+      "metadata": {
+        "path": "/{user_id}",
+        "method": "GET",
+        "router_type": "router"
+      }
+    },
+    {
+      "id": "schema:UserCreate",
+      "type": "schema",
+      "name": "UserCreate",
+      "file": "fastapi_demo_repo/schemas/user_schema.py",
+      "metadata": {
+        "base_class": "BaseModel"
+      }
+    },
+    {
+      "id": "schema:UserRead",
+      "type": "schema",
+      "name": "UserRead",
+      "file": "fastapi_demo_repo/schemas/user_schema.py",
+      "metadata": {
+        "base_class": "BaseModel"
+      }
+    },
+    {
+      "id": "service:fastapi_demo_repo_services_user_service_py:create_user",
+      "type": "service",
+      "name": "create_user",
+      "file": "fastapi_demo_repo/services/user_service.py",
+      "metadata": {
+        "function": "create_user"
+      }
+    },
+    {
+      "id": "service:fastapi_demo_repo_services_user_service_py:get_user",
+      "type": "service",
+      "name": "get_user",
+      "file": "fastapi_demo_repo/services/user_service.py",
+      "metadata": {
+        "function": "get_user"
+      }
+    },
+    {
+      "id": "service:fastapi_demo_repo_services_user_service_py:get_users",
+      "type": "service",
+      "name": "get_users",
+      "file": "fastapi_demo_repo/services/user_service.py",
+      "metadata": {
+        "function": "get_users"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "route:GET:_user_id_:read_user",
+      "to": "schema:UserCreate",
+      "relation": "uses_schema",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "route:GET:_user_id_:read_user",
+      "to": "schema:UserRead",
+      "relation": "uses_schema",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "route:GET:_user_id_:read_user",
+      "to": "service:fastapi_demo_repo_services_user_service_py:create_user",
+      "relation": "calls_service",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "route:GET:_user_id_:read_user",
+      "to": "service:fastapi_demo_repo_services_user_service_py:get_user",
+      "relation": "calls_service",
+      "confidence": "heuristic"
+    },
+    {
+      "from": "route:GET:_user_id_:read_user",
+      "to": "service:fastapi_demo_repo_services_user_service_py:get_users",
+      "relation": "calls_service",
+      "confidence": "heuristic"
+    }
+  ],
+  "summary": {
+    "node_count": 7,
+    "edge_count": 5,
+    "node_types": {
+      "database": 1,
+      "route": 1,
+      "schema": 2,
+      "service": 3
+    }
+  }
+}

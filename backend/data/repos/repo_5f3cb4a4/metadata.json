@@ -1,0 +1,14 @@
+{
+  "repo_id": "repo_5f3cb4a4",
+  "name": "fastapi_demo_repo",
+  "framework_detected": "FastAPI",
+  "source_path": "backend/data/repos/repo_5f3cb4a4/source",
+  "created_at": "2026-03-13T08:53:25.741136Z",
+  "python_files_detected": true,
+  "fastapi_indicators_found": [
+    "@router.get",
+    "@router.post",
+    "from fastapi import FastAPI",
+    "APIRouter("
+  ]
+}

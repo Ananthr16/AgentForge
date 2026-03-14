@@ -1,0 +1,11 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "method": "GET",
+      "handler": "root",
+      "file": "main.py",
+      "router_type": "app"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "chunk_001": "GET /{user_id} route handler for read_user",
+  "chunk_002": "Pydantic schema UserCreate",
+  "chunk_003": "Pydantic schema UserRead",
+  "chunk_004": "Service function get_users in fastapi_demo_repo/services/user_service.py",
+  "chunk_005": "Service function get_user in fastapi_demo_repo/services/user_service.py",
+  "chunk_006": "Service function create_user in fastapi_demo_repo/services/user_service.py",
+  "chunk_007": "Database setup in fastapi_demo_repo/database/database.py",
+  "chunk_008": "File summary for fastapi_demo_repo/main.py"
+}

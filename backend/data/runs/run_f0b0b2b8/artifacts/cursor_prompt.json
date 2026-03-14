@@ -1,0 +1,4 @@
+{
+  "cursor_prompt": "Fix the 'read_user' endpoint in the FastAPI backend to return a 404 status code when the user is not found instead of a 200 status code.",
+  "summary": "The 'read_user' endpoint is incorrectly returning a 200 status code when the user is not found. This needs to be corrected to return a 404 status code to accurately reflect the absence of the user."
+}

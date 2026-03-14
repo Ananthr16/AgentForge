@@ -1,0 +1,12 @@
+{
+  "services": [
+    {
+      "file": "fastapi_demo_repo/services/user_service.py",
+      "functions": [
+        "get_users",
+        "get_user",
+        "create_user"
+      ]
+    }
+  ]
+}

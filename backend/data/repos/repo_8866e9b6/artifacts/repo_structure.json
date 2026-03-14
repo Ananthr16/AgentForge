@@ -1,0 +1,27 @@
+{
+  "repo_id": "repo_8866e9b6",
+  "python_files": [
+    "fastapi_demo_repo/database/database.py",
+    "fastapi_demo_repo/main.py",
+    "fastapi_demo_repo/routers/users.py",
+    "fastapi_demo_repo/schemas/user_schema.py",
+    "fastapi_demo_repo/services/user_service.py"
+  ],
+  "total_python_files": 5,
+  "by_directory": {
+    "fastapi_demo_repo": [
+      "fastapi_demo_repo/database/database.py",
+      "fastapi_demo_repo/main.py",
+      "fastapi_demo_repo/routers/users.py",
+      "fastapi_demo_repo/schemas/user_schema.py",
+      "fastapi_demo_repo/services/user_service.py"
+    ]
+  },
+  "fastapi_entrypoints": [
+    {
+      "file": "fastapi_demo_repo/main.py",
+      "has_fastapi_init": true,
+      "has_include_router": true
+    }
+  ]
+}

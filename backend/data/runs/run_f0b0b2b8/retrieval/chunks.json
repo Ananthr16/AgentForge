@@ -1,0 +1,126 @@
+[
+  {
+    "chunk_id": "chunk_001",
+    "file": "fastapi_demo_repo/routers/users.py",
+    "type": "route_handler",
+    "symbol": "read_user",
+    "summary": "GET /{user_id} route handler for read_user",
+    "text": "def read_user(user_id: int) -> UserRead:\n    user = get_user(user_id)\n    if user is None:\n        raise HTTPException(\n            status_code=status.HTTP_404_NOT_FOUND,\n            detail=\"User not found\",\n        )\n    return user\n\n\n@router.post(\"\", response_model=UserRead, status_code=status.HTTP_201_CREATED)",
+    "tags": [
+      "{user_id}",
+      "get",
+      "route"
+    ],
+    "linked_entities": {
+      "route": "/{user_id}",
+      "method": "GET",
+      "handler": "read_user"
+    }
+  },
+  {
+    "chunk_id": "chunk_002",
+    "file": "fastapi_demo_repo/schemas/user_schema.py",
+    "type": "schema_definition",
+    "symbol": "UserCreate",
+    "summary": "Pydantic schema UserCreate",
+    "text": "class UserCreate(BaseModel):\n    name: str\n    email: str",
+    "tags": [
+      "schema",
+      "usercreate"
+    ],
+    "linked_entities": {
+      "schema": "UserCreate"
+    }
+  },
+  {
+    "chunk_id": "chunk_003",
+    "file": "fastapi_demo_repo/schemas/user_schema.py",
+    "type": "schema_definition",
+    "symbol": "UserRead",
+    "summary": "Pydantic schema UserRead",
+    "text": "class UserRead(BaseModel):\n    id: int\n    name: str\n    email: str",
+    "tags": [
+      "schema",
+      "userread"
+    ],
+    "linked_entities": {
+      "schema": "UserRead"
+    }
+  },
+  {
+    "chunk_id": "chunk_004",
+    "file": "fastapi_demo_repo/services/user_service.py",
+    "type": "service_function",
+    "symbol": "get_users",
+    "summary": "Service function get_users in fastapi_demo_repo/services/user_service.py",
+    "text": "def get_users() -> list[UserRead]:\n    return _users",
+    "tags": [
+      "service",
+      "get_users"
+    ],
+    "linked_entities": {
+      "service": "get_users"
+    }
+  },
+  {
+    "chunk_id": "chunk_005",
+    "file": "fastapi_demo_repo/services/user_service.py",
+    "type": "service_function",
+    "symbol": "get_user",
+    "summary": "Service function get_user in fastapi_demo_repo/services/user_service.py",
+    "text": "def get_user(user_id: int) -> Optional[UserRead]:\n    for user in _users:\n        if user.id == user_id:\n            return user\n    return None",
+    "tags": [
+      "service",
+      "get_user"
+    ],
+    "linked_entities": {
+      "service": "get_user"
+    }
+  },
+  {
+    "chunk_id": "chunk_006",
+    "file": "fastapi_demo_repo/services/user_service.py",
+    "type": "service_function",
+    "symbol": "create_user",
+    "summary": "Service function create_user in fastapi_demo_repo/services/user_service.py",
+    "text": "def create_user(user: UserCreate) -> UserRead:\n    next_id = len(_users) + 1\n    new_user = UserRead(id=next_id, name=user.name, email=user.email)\n    _users.append(new_user)\n    return new_user",
+    "tags": [
+      "service",
+      "create_user"
+    ],
+    "linked_entities": {
+      "service": "create_user"
+    }
+  },
+  {
+    "chunk_id": "chunk_007",
+    "file": "fastapi_demo_repo/database/database.py",
+    "type": "database_setup",
+    "symbol": "get_db",
+    "summary": "Database setup in fastapi_demo_repo/database/database.py",
+    "text": "def get_db():\n    return None",
+    "tags": [
+      "database",
+      "setup"
+    ],
+    "linked_entities": {
+      "db_file": "fastapi_demo_repo/database/database.py"
+    }
+  },
+  {
+    "chunk_id": "chunk_008",
+    "file": "fastapi_demo_repo/main.py",
+    "type": "file_summary",
+    "symbol": "",
+    "summary": "File summary for fastapi_demo_repo/main.py",
+    "text": "from fastapi import FastAPI\n\nfrom routers.users import router as users_router\n\n\napp = FastAPI()\napp.include_router(users_router, prefix=\"/users\", tags=[\"users\"])\n",
+    "tags": [
+      "file",
+      "summary",
+      "fastapi_demo_repo/main"
+    ],
+    "linked_entities": {
+      "file": "fastapi_demo_repo/main.py"
+    }
+  }
+]

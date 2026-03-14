@@ -1,0 +1,8 @@
+{
+  "files": [
+    "fastapi_demo_repo/database/database.py"
+  ],
+  "indicators_found": [
+    "get_db"
+  ]
+}

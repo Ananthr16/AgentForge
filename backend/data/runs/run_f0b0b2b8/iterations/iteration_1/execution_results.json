@@ -1,0 +1,20 @@
+{
+  "run_id": "run_f0b0b2b8",
+  "iteration": 1,
+  "status": "executed",
+  "pytest_exit_code": 1,
+  "tests_passed": 0,
+  "tests_failed": 1,
+  "tests_errors": 0,
+  "tests_skipped": 0,
+  "summary_line": "1 failed",
+  "dependency_install": {
+    "attempted": true,
+    "succeeded": true,
+    "message": "Installed from requirements.txt",
+    "stdout": "",
+    "stderr": ""
+  },
+  "workspace_path": "backend/data/runs/run_f0b0b2b8/execution/workspace",
+  "failure_snippet": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________________________ test_read_user ________________________________\n\n    def test_read_user():\n        client = TestClient(app)\n        response = client.get('/users/1')\n>       assert response.status_code == 200\nE       assert 404 == 200\nE        +  where 404 = <Response [404 Not Found]>.status_code\n\ntests/test_users.py:8: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_users.py::test_read_user - assert 404 == 200\n1 failed in 2.24s"
+}

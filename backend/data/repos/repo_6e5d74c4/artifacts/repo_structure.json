@@ -1,0 +1,19 @@
+{
+  "repo_id": "repo_6e5d74c4",
+  "python_files": [
+    "main.py"
+  ],
+  "total_python_files": 1,
+  "by_directory": {
+    "": [
+      "main.py"
+    ]
+  },
+  "fastapi_entrypoints": [
+    {
+      "file": "main.py",
+      "has_fastapi_init": true,
+      "has_include_router": false
+    }
+  ]
+}

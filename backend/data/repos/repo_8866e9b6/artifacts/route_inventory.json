@@ -1,0 +1,11 @@
+{
+  "routes": [
+    {
+      "path": "/{user_id}",
+      "method": "GET",
+      "handler": "read_user",
+      "file": "fastapi_demo_repo/routers/users.py",
+      "router_type": "router"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "chunk_count": 8,
+  "chunk_types": {
+    "database_setup": 1,
+    "file_summary": 1,
+    "route_handler": 1,
+    "schema_definition": 2,
+    "service_function": 3
+  },
+  "run_id": "run_f0b0b2b8"
+}
