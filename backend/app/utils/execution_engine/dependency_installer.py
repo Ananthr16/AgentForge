@@ -1,4 +1,4 @@
-"""Simple dependency installer - pip install -r requirements.txt."""
+"""Dependency installer - supports requirements.txt, pyproject.toml, setup.py, setup.cfg, Pipfile."""
 
 import logging
 import subprocess
@@ -10,27 +10,69 @@ from .common import get_execution_python, get_workspace_path
 logger = logging.getLogger(__name__)
 
 
+def _detect_install_strategy(workspace: Path) -> tuple[str, list[str]]:
+    """
+    Detect which dependency file exists and return (strategy_name, pip_args).
+    Priority: requirements.txt > pyproject.toml > setup.py/setup.cfg > Pipfile
+    """
+    python_exe = get_execution_python()
+
+    req_file = workspace / "requirements.txt"
+    if req_file.exists():
+        return "requirements.txt", [python_exe, "-m", "pip", "install", "-r", str(req_file), "-q"]
+
+    pyproject = workspace / "pyproject.toml"
+    if pyproject.exists():
+        return "pyproject.toml", [python_exe, "-m", "pip", "install", str(workspace), "-q"]
+
+    setup_py = workspace / "setup.py"
+    setup_cfg = workspace / "setup.cfg"
+    if setup_py.exists() or setup_cfg.exists():
+        label = "setup.py" if setup_py.exists() else "setup.cfg"
+        return label, [python_exe, "-m", "pip", "install", str(workspace), "-q"]
+
+    pipfile = workspace / "Pipfile"
+    if pipfile.exists():
+        return "Pipfile", [python_exe, "-m", "pip", "install", str(workspace), "-q"]
+
+    return "", []
+
+
+def _workspace_mentions_fastapi(workspace: Path) -> bool:
+    """Check common dependency files for fastapi reference."""
+    for filename in ["requirements.txt", "pyproject.toml", "setup.py", "setup.cfg", "Pipfile"]:
+        dep_file = workspace / filename
+        if dep_file.exists():
+            try:
+                if "fastapi" in dep_file.read_text(errors="ignore").lower():
+                    return True
+            except Exception:
+                pass
+    return False
+
+
 def install_dependencies(run_id: str, timeout_seconds: int = 120) -> dict:
     """
-    If requirements.txt exists in workspace, run pip install -r requirements.txt.
+    Install dependencies from the best available dependency file.
+    Supports: requirements.txt, pyproject.toml, setup.py, setup.cfg, Pipfile.
     Returns dict with: attempted, succeeded, message, stdout, stderr.
     """
     workspace = get_workspace_path(run_id)
-    req_file = workspace / "requirements.txt"
 
     result = {
         "attempted": False,
         "succeeded": False,
-        "message": "Skipped - no requirements.txt",
+        "message": "Skipped - no dependency file found",
         "stdout": "",
         "stderr": "",
     }
 
-    if not req_file.exists():
+    strategy, pip_args = _detect_install_strategy(workspace)
+    if not strategy:
         return result
 
     result["attempted"] = True
-    result["message"] = "Installing from requirements.txt"
+    result["message"] = f"Installing from {strategy}"
     python_exe = get_execution_python()
 
     try:
@@ -50,7 +92,7 @@ def install_dependencies(run_id: str, timeout_seconds: int = 120) -> dict:
 
     try:
         proc = subprocess.run(
-            [python_exe, "-m", "pip", "install", "-r", str(req_file), "-q"],
+            pip_args,
             cwd=str(workspace),
             capture_output=True,
             text=True,
@@ -59,10 +101,10 @@ def install_dependencies(run_id: str, timeout_seconds: int = 120) -> dict:
         result["stdout"] = proc.stdout or ""
         result["stderr"] = proc.stderr or ""
         result["succeeded"] = proc.returncode == 0
-        result["message"] = "Installed from requirements.txt" if result["succeeded"] else f"pip install failed: {proc.stderr[:200]}"
+        result["message"] = f"Installed from {strategy}" if result["succeeded"] else f"pip install failed: {proc.stderr[:200]}"
 
         # FastAPI TestClient requires httpx; install it when FastAPI is present
-        if result["succeeded"] and "fastapi" in req_file.read_text().lower():
+        if result["succeeded"] and _workspace_mentions_fastapi(workspace):
             try:
                 proc2 = subprocess.run(
                     [python_exe, "-m", "pip", "install", "httpx", "-q"],

@@ -126,10 +126,12 @@ export default function Home() {
       />
       <main className="flex flex-1 flex-col overflow-auto p-8">
         <div className="mx-auto w-full max-w-2xl space-y-8">
-          <h1 className="text-3xl font-bold">AgentForge</h1>
-          <p className="text-muted-foreground">
-            Import a repository, analyze it, generate tests, and produce repair plans.
-          </p>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">AgentForge</h1>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+              Import a repository, analyze it, generate tests, and produce repair plans.
+            </p>
+          </div>
 
           <Card>
             <CardHeader>

@@ -222,6 +222,8 @@ class OrchestrateStartRequest(BaseModel):
     """Request for POST orchestrate start."""
 
     max_iterations: int = Field(default=3, ge=1, le=10, description="Max refinement iterations")
+    start_from_stage: Optional[str] = Field(default=None, description="Stage to restart from. Skips earlier stages.")
+    custom_directive: Optional[str] = Field(default=None, description="Custom instruction to include in agent prompts")
 
 
 class OrchestrateStartResponse(BaseModel):

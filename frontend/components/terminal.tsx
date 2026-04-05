@@ -12,21 +12,21 @@ export function Terminal({ content, className }: { content: string; className?: 
   return (
     <div
       className={cn(
-        "flex flex-col rounded-lg border border-border bg-zinc-950 font-mono text-sm",
+        "flex flex-col rounded-lg border border-border/50 bg-[#0d1117] font-mono text-sm",
         className
       )}
     >
-      <div className="flex items-center gap-2 border-b border-border px-3 py-2 text-muted-foreground">
-        <span className="h-2 w-2 rounded-full bg-red-500" />
-        <span className="h-2 w-2 rounded-full bg-yellow-500" />
-        <span className="h-2 w-2 rounded-full bg-green-500" />
-        <span className="ml-2 text-xs">pytest output</span>
+      <div className="flex items-center gap-2 border-b border-white/5 px-4 py-2">
+        <span className="h-[10px] w-[10px] rounded-full bg-[#ff5f57]" />
+        <span className="h-[10px] w-[10px] rounded-full bg-[#febc2e]" />
+        <span className="h-[10px] w-[10px] rounded-full bg-[#28c840]" />
+        <span className="ml-3 text-[11px] font-medium text-white/30">pytest output</span>
       </div>
-      <ScrollArea className="h-[200px] flex-1 p-4">
+      <ScrollArea className="h-[160px] flex-1 p-4">
         <pre
           className={cn(
-            "whitespace-pre-wrap break-all",
-            isEmpty ? "text-muted-foreground italic" : "text-green-400"
+            "whitespace-pre-wrap break-all text-[12px] leading-[1.65]",
+            isEmpty ? "text-white/25 italic" : "text-[#7ee787]"
           )}
         >
           {displayContent}

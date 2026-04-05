@@ -55,11 +55,13 @@ def extract_zip_safely(zip_path: Path, target_dir: Path) -> None:
             if is_symlink:
                 raise ZipValidationError("ZIP contains symbolic links which are not allowed")
 
-            # Sanitize filename: remove leading slashes and .. segments
-            name = info.filename
+            # Sanitize filename: remove leading slashes and reject .. traversal segments
+            name = info.filename.replace("\\", "/")
             if name.startswith("/"):
                 name = name.lstrip("/")
-            if ".." in name:
+            # Check each path segment for actual ".." traversal
+            parts = name.split("/")
+            if any(part == ".." for part in parts):
                 raise ZipValidationError("ZIP contains path traversal (..)")
 
             # Build safe destination path

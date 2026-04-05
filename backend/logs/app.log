@@ -1336,3 +1336,181 @@ botocore.exceptions.NoCredentialsError: Unable to locate credentials
 2026-03-14 00:56:43 | INFO     | backend.app.main | AgentForge config loaded:
   BEDROCK_REGION=us-east-1
   NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:26:52 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:26:52 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:27:52 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 14:27:53 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:27:56 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:27:56 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:29:00 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:29:00 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:29:51 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 14:29:57 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: c:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 14:29:57 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: c:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 14:29:58 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:30:07 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:30:11 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:30:11 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:40:00 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:40:06 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:40:06 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:49:57 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:49:57 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:50:19 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 14:50:19 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:50:19 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:50:23 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:50:23 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:52:28 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:52:28 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:52:45 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 14:52:45 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:52:45 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:52:50 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:52:50 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:54:39 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:54:39 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:55:07 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 14:55:07 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:55:07 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:55:12 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:55:12 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:56:00 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:56:00 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:56:00 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:56:43 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:56:43 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 14:56:43 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:57:03 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 14:58:52 | INFO     | backend.app.main | AgentForge started
+2026-03-16 14:58:52 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 15:00:32 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 15:02:41 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 15:02:46 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:02:56 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:03:03 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:03:06 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:03:13 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:03:15 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:09:22 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 15:21:37 | INFO     | backend.app.main | AgentForge started
+2026-03-16 15:21:37 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 15:21:57 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 15:22:12 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 15:22:17 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:22:19 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:22:26 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:22:29 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:22:35 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:22:38 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:23:53 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 15:31:49 | INFO     | backend.app.main | AgentForge started
+2026-03-16 15:31:49 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 15:32:20 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 15:32:32 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 15:32:36 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:32:39 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 15:34:52 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 16:09:51 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:09:51 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:10:11 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:10:23 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 16:10:29 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:10:31 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:10:38 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:10:41 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:12:32 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:12:34 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:21:39 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 16:21:45 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:21:45 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:22:25 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:23:15 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 16:23:29 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:23:48 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:25:38 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 16:28:43 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:28:43 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:29:13 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:29:43 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 16:29:56 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:29:56 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:30:08 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:36:16 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:36:16 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:37:26 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:37:59 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 16:38:13 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:38:13 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:39:58 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:40:07 | WARNING  | backend.app.utils.agent_engine.base_agent | Failed to parse model output. Raw length: 1912
+2026-03-16 16:41:43 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:41:54 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:41:54 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:42:01 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:42:07 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:42:07 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:42:11 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:43:41 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:44:23 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:44:23 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:45:48 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:54:34 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:54:34 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:56:47 | INFO     | backend.app.services.repo_service | Repository imported
+2026-03-16 16:56:47 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 16:56:49 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:56:49 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0
+2026-03-16 16:56:59 | INFO     | botocore.credentials | Found credentials in environment variables.
+2026-03-16 16:57:04 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:57:04 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:57:08 | INFO     | backend.app.utils.execution_engine.common | Execution Python resolved to: C:\Users\varun\Videos\NOVA_V2\.venv\Scripts\python.exe
+2026-03-16 16:57:14 | INFO     | backend.app.main | AgentForge shutting down
+2026-03-16 16:57:17 | INFO     | backend.app.main | AgentForge started
+2026-03-16 16:57:17 | INFO     | backend.app.main | AgentForge config loaded:
+  BEDROCK_REGION=us-east-1
+  NOVA_TEXT_MODEL_ID=us.amazon.nova-micro-v1:0

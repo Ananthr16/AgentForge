@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.orm import Session
 
-from ..utils.orchestrator.common import validate_run_id
+from ..utils.orchestrator.common import ALL_STAGES, validate_run_id
 from ..utils.orchestrator.log_store import load_orchestration_log
 from ..utils.orchestrator.pipeline_controller import run_pipeline
 from ..utils.orchestrator.run_manager import get_run
@@ -17,10 +17,15 @@ def start_orchestration(
     run_id: str,
     max_iterations: int,
     db: Session,
+    start_from_stage: Optional[str] = None,
+    custom_directive: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Start the full orchestration pipeline.
     Returns summary dict or error dict.
+
+    start_from_stage: if provided, skip all stages before it.
+    custom_directive: if provided, prepended to agent tasks.
     """
     if validate_run_id(run_id):
         return {"error": "run_not_found", "detail": "Run not found"}
@@ -28,11 +33,23 @@ def start_orchestration(
     if max_iterations < 1 or max_iterations > 10:
         return {"error": "invalid_max_iterations", "detail": "max_iterations must be 1-10"}
 
+    if start_from_stage and start_from_stage not in ALL_STAGES:
+        return {
+            "error": "invalid_start_from_stage",
+            "detail": f"Invalid stage name: '{start_from_stage}'. Valid stages: {ALL_STAGES}",
+        }
+
     run = get_run(db, run_id)
     if not run:
         return {"error": "run_not_found", "detail": "Run not found"}
 
-    result = run_pipeline(run_id, max_iterations, db)
+    result = run_pipeline(
+        run_id,
+        max_iterations,
+        db,
+        start_from_stage=start_from_stage,
+        custom_directive=custom_directive,
+    )
 
     # Map first-stage prerequisite failures to 400
     if result.get("status") == "failed" and result.get("failed_stage") == "loading_repo_artifacts":

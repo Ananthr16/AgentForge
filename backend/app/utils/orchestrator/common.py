@@ -34,6 +34,20 @@ STAGES_FINAL = [
     "completed",
 ]
 
+# All valid stage names (union of all phases, in pipeline order)
+ALL_STAGES = STAGES_INITIAL + [s for s in STAGES_FINAL if s != "completed"]
+
+# Agent stages (where custom_directive / task_override applies)
+AGENT_STAGES = {
+    "repo_analysis",
+    "test_strategy",
+    "test_generation",
+    "failure_analysis",
+    "refinement",
+    "repair_plan",
+    "prompt_generation",
+}
+
 # Run status values
 STATUS_INITIALIZED = "initialized"
 STATUS_COMPLETED = "completed"

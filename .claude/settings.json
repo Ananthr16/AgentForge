@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -r \"port\\\\|PORT\\\\|host\\\\|HOST\" /c/Users/varun/Videos/NOVA_V2/backend/app/*.py)",
+      "Bash(python -m venv .venv)",
+      "Bash(taskkill //F //PID 3956)",
+      "Bash(taskkill //F //PID 34092)",
+      "Bash(ls -la \"c:\\\\Users\\\\varun\\\\Videos\\\\NOVA_V2\\\\backend\\\\app\"\" 2>/dev/null | grep -E \"^d \")"
+    ]
+  }
+}

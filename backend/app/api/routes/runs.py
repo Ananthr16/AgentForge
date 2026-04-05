@@ -490,13 +490,19 @@ def orchestrate_start_endpoint(
     """
     Start the full orchestration pipeline synchronously.
     """
-    result = start_orchestration(run_id, body.max_iterations, db)
+    result = start_orchestration(
+        run_id,
+        body.max_iterations,
+        db,
+        start_from_stage=body.start_from_stage,
+        custom_directive=body.custom_directive,
+    )
     if "error" in result:
         err = result.get("error")
         detail = result.get("detail", "Orchestration failed")
         if err == "run_not_found":
             raise HTTPException(status_code=404, detail=detail)
-        if err == "invalid_max_iterations":
+        if err in ("invalid_max_iterations", "invalid_start_from_stage"):
             raise HTTPException(status_code=400, detail=detail)
         # Prerequisite failures on first stage -> 400
         if result.get("status") == "failed" and result.get("failed_stage") == "loading_repo_artifacts":

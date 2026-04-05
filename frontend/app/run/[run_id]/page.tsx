@@ -8,17 +8,18 @@ import { PipelineMonitor } from "@/components/pipeline-monitor";
 import { Terminal } from "@/components/terminal";
 import { WorkspaceTabs } from "@/components/workspace-tabs";
 import { api, fetchArtifact, fetchExecutionLog } from "@/lib/api";
-import { Play, Loader2, AlertCircle } from "lucide-react";
+import { Play, Loader2, AlertCircle, CheckCircle2, XCircle, MessageSquareText, ChevronDown, ChevronUp } from "lucide-react";
 
-const ARTIFACT_FILES = [
-  "repo_analysis.json",
-  "test_strategy.json",
-  "generated_tests.json",
-  "execution_results.json",
-  "failure_analysis.json",
-  "repair_plan.json",
-  "cursor_prompt.json",
-] as const;
+// Map pipeline stages to which artifacts become available after that stage completes
+const STAGE_TO_ARTIFACT: Record<string, string> = {
+  repo_analysis: "repo_analysis.json",
+  test_strategy: "test_strategy.json",
+  test_generation: "generated_tests.json",
+  execution_run: "execution_results.json",
+  failure_analysis: "failure_analysis.json",
+  repair_plan: "repair_plan.json",
+  prompt_generation: "cursor_prompt.json",
+};
 
 const FILENAME_TO_TAB_ID: Record<string, string> = {
   "repo_analysis.json": "repository-analysis",
@@ -85,11 +86,41 @@ export default function RunPage() {
   } | null>(null);
   const [artifacts, setArtifacts] = useState<Record<string, unknown>>({});
   const [availableTabIds, setAvailableTabIds] = useState<string[]>([]);
-  const [selectedTabId, setSelectedTabId] = useState<string>("repository-analysis");
+  const [selectedTabId, setSelectedTabId] = useState<string>("summary");
   const [memoryOutputs, setMemoryOutputs] = useState<Record<string, unknown>>({});
   const [terminalLog, setTerminalLog] = useState("");
   const [artifactsLoading, setArtifactsLoading] = useState(false);
+  const [customDirective, setCustomDirective] = useState("");
+  const [showDirective, setShowDirective] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const fetchedArtifactsRef = useRef<Set<string>>(new Set());
+
+  // Derived state (hoisted above refs/effects that use them)
+  const completedStages = status?.completed_stages ?? [];
+  const failedStage = status?.failed_stage ?? null;
+  const runStatus = status?.status ?? "idle";
+  const STAGES = [
+    "loading_repo_artifacts",
+    "building_retrieval_index",
+    "repo_analysis",
+    "test_strategy",
+    "test_generation",
+    "execution_prepare",
+    "execution_run",
+    "failure_analysis",
+    "refinement",
+    "repair_plan",
+    "prompt_generation",
+    "completed",
+  ];
+  const currentStage =
+    runStatus === "running"
+      ? STAGES.find((s) => !completedStages.includes(s)) ?? "loading_repo_artifacts"
+      : runStatus;
+
+  const isRunning = runStatus === "running" || orchestrateLoading;
+  const isCompleted = runStatus === "completed";
+  const isFailed = !!failedStage;
 
   const loadRecent = useCallback(() => {
     setRecentRepos(getRecentRepos());
@@ -97,8 +128,9 @@ export default function RunPage() {
   }, []);
 
   useEffect(() => {
+    addRecentRun(runId);
     loadRecent();
-  }, [loadRecent]);
+  }, [loadRecent, runId]);
 
   const handleRemoveRepo = useCallback(
     async (repoId: string) => {
@@ -128,27 +160,39 @@ export default function RunPage() {
     [runId, router]
   );
 
-  const loadArtifacts = useCallback(async () => {
+  // Only fetch artifacts for completed stages (avoids 404 flood)
+  const loadArtifacts = useCallback(async (stages: string[]) => {
+    const filesToFetch: string[] = [];
+    for (const [stage, filename] of Object.entries(STAGE_TO_ARTIFACT)) {
+      if (stages.includes(stage) && !fetchedArtifactsRef.current.has(filename)) {
+        filesToFetch.push(filename);
+      }
+    }
+    if (filesToFetch.length === 0) return;
+
     setArtifactsLoading(true);
     const loaded: Record<string, unknown> = {};
     const newlyAvailable: string[] = [];
-    for (const filename of ARTIFACT_FILES) {
+    for (const filename of filesToFetch) {
       try {
         const data = await fetchArtifact(runId, filename);
         if (data !== undefined) {
           loaded[filename] = data;
+          fetchedArtifactsRef.current.add(filename);
           const tabId = FILENAME_TO_TAB_ID[filename];
           if (tabId) newlyAvailable.push(tabId);
         }
       } catch {
-        /* skip - do not remove tab, show error in content */
+        /* skip */
       }
     }
-    setArtifacts((prev) => ({ ...prev, ...loaded }));
-    setAvailableTabIds((prev) => {
-      const next = new Set([...prev, ...newlyAvailable]);
-      return [...next];
-    });
+    if (Object.keys(loaded).length > 0) {
+      setArtifacts((prev) => ({ ...prev, ...loaded }));
+      setAvailableTabIds((prev) => {
+        const next = new Set([...prev, ...newlyAvailable]);
+        return [...next];
+      });
+    }
     setArtifactsLoading(false);
   }, [runId]);
 
@@ -185,10 +229,23 @@ export default function RunPage() {
     try {
       const s = await api.getOrchestrationStatus(runId);
       setStatus(s);
-      loadArtifacts();
-      loadMemory();
-      loadTerminal();
+
+      // Only load artifacts for completed stages
+      if (s.completed_stages && s.completed_stages.length > 0) {
+        loadArtifacts(s.completed_stages);
+        loadMemory();
+      }
+
+      // Only load terminal if execution has run
+      if (s.completed_stages?.includes("execution_run") || s.completed_stages?.includes("execution_prepare")) {
+        loadTerminal();
+      }
+
       if (s.status === "completed" || s.failed_stage) {
+        // Final load of all artifacts
+        loadArtifacts(s.completed_stages);
+        loadMemory();
+        loadTerminal();
         if (pollRef.current) {
           clearInterval(pollRef.current);
           pollRef.current = null;
@@ -202,7 +259,7 @@ export default function RunPage() {
   useEffect(() => {
     pollStatus();
     if (!pollRef.current) {
-      pollRef.current = setInterval(pollStatus, 2000);
+      pollRef.current = setInterval(pollStatus, 3000);
     }
     return () => {
       if (pollRef.current) {
@@ -213,41 +270,57 @@ export default function RunPage() {
   }, [pollStatus]);
 
   useEffect(() => {
-    setSelectedTabId("repository-analysis");
+    setSelectedTabId("summary");
     setAvailableTabIds([]);
     setArtifacts({});
+    fetchedArtifactsRef.current = new Set();
   }, [runId]);
 
+  // Always switch to summary once pipeline completes
+  const prevStatusRef = useRef(runStatus);
   useEffect(() => {
-    loadArtifacts();
-    loadMemory();
-    loadTerminal();
-  }, [loadArtifacts, loadMemory, loadTerminal]);
-
-  useEffect(() => {
-    if (
-      availableTabIds.length > 0 &&
-      !availableTabIds.includes(selectedTabId)
-    ) {
-      setSelectedTabId(availableTabIds[0]);
+    if (runStatus === "completed" && prevStatusRef.current !== "completed") {
+      setSelectedTabId("summary");
     }
-  }, [availableTabIds, selectedTabId]);
+    prevStatusRef.current = runStatus;
+  }, [runStatus]);
 
-  const handleStartPipeline = useCallback(async () => {
+  const startPipeline = useCallback(async (startFromStage?: string) => {
     setOrchestrateLoading(true);
     setError(null);
+    // Only clear artifacts if starting from scratch
+    if (!startFromStage) {
+      fetchedArtifactsRef.current = new Set();
+      setArtifacts({});
+      setAvailableTabIds([]);
+      setTerminalLog("");
+    }
     try {
-      await api.startOrchestration(runId, 3);
+      await api.startOrchestration(
+        runId,
+        3,
+        startFromStage || undefined,
+        customDirective.trim() || undefined,
+      );
       pollStatus();
       if (!pollRef.current) {
-        pollRef.current = setInterval(pollStatus, 2000);
+        pollRef.current = setInterval(pollStatus, 3000);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Start pipeline failed");
     } finally {
       setOrchestrateLoading(false);
     }
-  }, [runId, pollStatus]);
+  }, [runId, pollStatus, customDirective]);
+
+  const handleStartPipeline = useCallback(() => {
+    startPipeline();
+  }, [startPipeline]);
+
+  const handleRerunFromStage = useCallback((stage: string) => {
+    if (!window.confirm(`Re-run pipeline from "${stage.replace(/_/g, " ")}"? Stages before this will be skipped.`)) return;
+    startPipeline(stage);
+  }, [startPipeline]);
 
   const handleExportPrompt = useCallback((content: string) => {
     const blob = new Blob([content], { type: "text/plain" });
@@ -259,28 +332,6 @@ export default function RunPage() {
     URL.revokeObjectURL(url);
   }, []);
 
-  const completedStages = status?.completed_stages ?? [];
-  const failedStage = status?.failed_stage ?? null;
-  const runStatus = status?.status ?? "idle";
-  const STAGES = [
-    "loading_repo_artifacts",
-    "building_retrieval_index",
-    "repo_analysis",
-    "test_strategy",
-    "test_generation",
-    "execution_prepare",
-    "execution_run",
-    "failure_analysis",
-    "refinement",
-    "repair_plan",
-    "prompt_generation",
-    "completed",
-  ];
-  const currentStage =
-    runStatus === "running"
-      ? STAGES.find((s) => !completedStages.includes(s)) ?? "loading_repo_artifacts"
-      : runStatus;
-
   return (
     <div className="flex h-screen flex-col">
       <div className="flex flex-1 overflow-hidden">
@@ -291,33 +342,96 @@ export default function RunPage() {
           onRemoveRun={handleRemoveRun}
         />
         <div className="flex flex-1 flex-col overflow-hidden">
-          <div className="flex items-center justify-between border-b border-border px-4 py-2">
-            <h1 className="text-lg font-semibold">Run: {runId}</h1>
-            <div className="flex items-center gap-2">
-              {error && (
-                <span className="flex items-center gap-1 text-sm text-destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  {error}
-                </span>
-              )}
-              <Button
-                onClick={handleStartPipeline}
-                disabled={orchestrateLoading}
-              >
-                {orchestrateLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Starting...
-                  </>
-                ) : (
-                  <>
-                    <Play className="mr-2 h-4 w-4" />
-                    Run AgentForge Pipeline
-                  </>
+          {/* Header */}
+          <div className="flex flex-col border-b border-border/50">
+            <div className="flex items-center justify-between px-5 py-3.5">
+              <div className="flex items-center gap-3">
+                <h1 className="text-[15px] font-semibold tracking-tight text-foreground/90">
+                  Run <span className="ml-1 font-mono text-[13px] text-muted-foreground">{runId.slice(0, 12)}</span>
+                </h1>
+                {isCompleted && (
+                  <span className="flex items-center gap-1.5 rounded-full bg-green-500/15 px-2.5 py-1 text-[11px] font-semibold text-green-400">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Complete
+                  </span>
                 )}
-              </Button>
+                {isFailed && (
+                  <span className="flex items-center gap-1.5 rounded-full bg-red-500/15 px-2.5 py-1 text-[11px] font-semibold text-red-400">
+                    <XCircle className="h-3 w-3" />
+                    Failed: {failedStage?.replace(/_/g, " ")}
+                  </span>
+                )}
+                {isRunning && (
+                  <span className="flex items-center gap-1.5 rounded-full bg-blue-500/15 px-2.5 py-1 text-[11px] font-semibold text-blue-400">
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                    {currentStage !== runStatus ? currentStage.replace(/_/g, " ") : "Starting..."}
+                  </span>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                {error && (
+                  <span className="flex items-center gap-1.5 text-[12px] text-destructive">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    {error}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setShowDirective((v) => !v)}
+                  className="flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
+                  title="Custom directives for AI agents"
+                >
+                  <MessageSquareText className="h-3.5 w-3.5" />
+                  Directives
+                  {showDirective ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                </button>
+                <Button
+                  onClick={handleStartPipeline}
+                  disabled={isRunning}
+                  size="sm"
+                  className="h-8 rounded-lg px-4 text-[12px] font-semibold"
+                >
+                  {isRunning ? (
+                    <>
+                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      Running...
+                    </>
+                  ) : isCompleted ? (
+                    <>
+                      <Play className="mr-2 h-3.5 w-3.5" />
+                      Re-run
+                    </>
+                  ) : (
+                    <>
+                      <Play className="mr-2 h-3.5 w-3.5" />
+                      Start Pipeline
+                    </>
+                  )}
+                </Button>
+              </div>
             </div>
+            {/* Custom directive input */}
+            {showDirective && (
+              <div className="border-t border-border/40 bg-muted/20 px-5 py-3">
+                <div className="flex items-start gap-3">
+                  <MessageSquareText className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/60" />
+                  <div className="flex-1">
+                    <textarea
+                      value={customDirective}
+                      onChange={(e) => setCustomDirective(e.target.value)}
+                      placeholder="Add custom instructions for the AI agents... e.g., 'Focus on authentication endpoints' or 'Skip database migration tests'"
+                      className="w-full resize-none rounded-lg border border-border/60 bg-background/80 px-3 py-2 text-[13px] leading-relaxed text-foreground placeholder:text-muted-foreground/40 focus:border-primary/50 focus:outline-none focus:ring-1 focus:ring-primary/20"
+                      rows={2}
+                    />
+                    <p className="mt-1.5 text-[10px] text-muted-foreground/50">
+                      These instructions will be prepended to every AI agent&apos;s task during the pipeline run.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
+          {/* Main content */}
           <div className="flex flex-1 overflow-hidden">
             <div className="flex flex-1 flex-col overflow-hidden border-r border-border">
               <WorkspaceTabs
@@ -329,17 +443,20 @@ export default function RunPage() {
                 selectedTabId={selectedTabId}
                 onSelectedTabIdChange={setSelectedTabId}
                 onExportPrompt={handleExportPrompt}
+                pipelineStarted={isRunning || isCompleted || isFailed}
               />
             </div>
-            <div className="w-64 shrink-0 overflow-hidden">
+            <div className="w-72 shrink-0 overflow-hidden">
               <PipelineMonitor
                 completedStages={completedStages}
                 failedStage={failedStage}
                 currentStatus={currentStage}
+                isRunning={isRunning}
+                onRerunFromStage={handleRerunFromStage}
               />
             </div>
           </div>
-          <div className="border-t border-border p-4">
+          <div className="border-t border-border">
             <Terminal content={terminalLog} />
           </div>
         </div>

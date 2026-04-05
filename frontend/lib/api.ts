@@ -72,7 +72,12 @@ export const api = {
       `/runs/${runId}/retrieval/index`,
       { method: "POST" }
     ),
-  startOrchestration: (runId: string, maxIterations = 3) =>
+  startOrchestration: (
+    runId: string,
+    maxIterations = 3,
+    startFromStage?: string,
+    customDirective?: string,
+  ) =>
     fetchApi<{
       run_id: string;
       status: string;
@@ -82,7 +87,11 @@ export const api = {
       failed_stage?: string;
     }>(`/runs/${runId}/orchestrate/start`, {
       method: "POST",
-      json: { max_iterations: maxIterations },
+      json: {
+        max_iterations: maxIterations,
+        ...(startFromStage ? { start_from_stage: startFromStage } : {}),
+        ...(customDirective ? { custom_directive: customDirective } : {}),
+      },
     }),
   getOrchestrationStatus: (runId: string) =>
     fetchApi<{

@@ -8,6 +8,7 @@ from ...services.agent_service import invoke_agent
 from ...services.execution_service import prepare_execution, run_execution
 from ...services.memory_service import load_repo_artifacts_into_memory
 from ...services.retrieval_service import build_retrieval_index
+from .common import AGENT_STAGES
 
 
 def run_stage(
@@ -15,12 +16,19 @@ def run_stage(
     stage: str,
     iteration: Optional[int],
     db: Session,
+    custom_directive: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     Execute a single stage. Returns result dict.
     On success: result has no "error" key.
     On failure: result has "error" and "detail" keys.
+
+    custom_directive: if provided and the stage is an agent stage,
+        passed as task_override to prepend to the agent's default task.
     """
+    # Build task_override for agent stages only
+    task_override = custom_directive if (custom_directive and stage in AGENT_STAGES) else None
+
     if stage == "loading_repo_artifacts":
         result = load_repo_artifacts_into_memory(run_id, db)
         if result is None:
@@ -36,13 +44,13 @@ def run_stage(
         return {}
 
     if stage == "repo_analysis":
-        return invoke_agent(run_id, "RepoAnalysisAgent", iteration=None)
+        return invoke_agent(run_id, "RepoAnalysisAgent", iteration=None, task_override=task_override)
 
     if stage == "test_strategy":
-        return invoke_agent(run_id, "TestStrategyAgent", iteration=iteration)
+        return invoke_agent(run_id, "TestStrategyAgent", iteration=iteration, task_override=task_override)
 
     if stage == "test_generation":
-        return invoke_agent(run_id, "TestGenerationAgent", iteration=iteration)
+        return invoke_agent(run_id, "TestGenerationAgent", iteration=iteration, task_override=task_override)
 
     if stage == "execution_prepare":
         if iteration is None:
@@ -55,16 +63,16 @@ def run_stage(
         return run_execution(run_id, iteration)
 
     if stage == "failure_analysis":
-        return invoke_agent(run_id, "FailureAnalysisAgent", iteration=iteration)
+        return invoke_agent(run_id, "FailureAnalysisAgent", iteration=iteration, task_override=task_override)
 
     if stage == "refinement":
-        return invoke_agent(run_id, "RefinementAgent", iteration=iteration)
+        return invoke_agent(run_id, "RefinementAgent", iteration=iteration, task_override=task_override)
 
     if stage == "repair_plan":
-        return invoke_agent(run_id, "RepairPlanAgent", iteration=iteration)
+        return invoke_agent(run_id, "RepairPlanAgent", iteration=iteration, task_override=task_override)
 
     if stage == "prompt_generation":
-        return invoke_agent(run_id, "PromptGenerationAgent", iteration=iteration)
+        return invoke_agent(run_id, "PromptGenerationAgent", iteration=iteration, task_override=task_override)
 
     if stage == "completed":
         return {}

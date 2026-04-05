@@ -13,20 +13,27 @@ logger = logging.getLogger(__name__)
 def get_execution_python() -> str:
     """
     Resolve the Python executable for execution (pip, pytest).
-    Priority: repo_root/.venv/bin/python, backend_root/.venv/bin/python, sys.executable.
+    Priority: repo_root/.venv python, backend_root/.venv python, sys.executable.
+    Supports both Unix (.venv/bin/python) and Windows (.venv/Scripts/python.exe).
     """
     backend_root = Path(__file__).resolve().parents[3]
     repo_root = backend_root.parent
-    venv_python_repo = repo_root / ".venv" / "bin" / "python"
-    venv_python_backend = backend_root / ".venv" / "bin" / "python"
 
-    if venv_python_repo.exists():
-        python_path = str(venv_python_repo.resolve())
-    elif venv_python_backend.exists():
-        python_path = str(venv_python_backend.resolve())
-    else:
-        python_path = sys.executable
+    # Check both Unix and Windows venv layouts
+    candidates = [
+        repo_root / ".venv" / "Scripts" / "python.exe",  # Windows
+        repo_root / ".venv" / "bin" / "python",           # Unix
+        backend_root / ".venv" / "Scripts" / "python.exe",
+        backend_root / ".venv" / "bin" / "python",
+    ]
 
+    for candidate in candidates:
+        if candidate.exists():
+            python_path = str(candidate.resolve())
+            logger.info("Execution Python resolved to: %s", python_path)
+            return python_path
+
+    python_path = sys.executable
     logger.info("Execution Python resolved to: %s", python_path)
     return python_path
 
